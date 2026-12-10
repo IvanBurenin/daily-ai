@@ -46,8 +46,7 @@ landing/
     ├── App.tsx           page sections
     ├── components/
     │   ├── GardenSim.tsx interactive isometric garden
-    │   ├── Phone.tsx     device frame for screenshots
-    │   └── TreeMark.tsx  custom tree illustration for the hero
+    │   └── Phone.tsx     device frame for screenshots
     ├── content.ts        six locales, language list and page metadata
     └── styles.css        tokens, layout, components, responsive rules
 ```
@@ -58,11 +57,11 @@ The page uses the product palette: warm paper, deep moss, marigold and a quiet
 cream. Display type is **Fraunces**; UI copy is **Inter Tight**; the Daily
 wordmark is **Geist Mono**. Screenshots keep the product's own colors.
 
-The header is static and scrolls away with the page. The hero pairs an editorial
-headline with a custom SVG tree mark inside two quiet orbits: a cream disc,
-layered hill, branching trunk, rounded canopy, small flowers, two leaves and a
-marigold sun. The primary action and the ghost "how it works" action are both
-46px tall. The rest alternates paper, surface and a deep moss band.
+The header is static and scrolls away with the page. The hero is a centered,
+full-width editorial statement: the headline, sentence and actions sit in the
+middle of the section, framed by two thin concentric orbits and a marigold dot.
+The primary action and the ghost "how it works" action are both 46px tall. The
+rest alternates paper, surface and a deep moss band.
 
 The garden is the signature section: a real interactive isometric scene, not a
 screenshot. Drag horizontally to rotate the camera, drag vertically (with a

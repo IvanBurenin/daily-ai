@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { GardenSim } from "./components/GardenSim";
 import { Phone } from "./components/Phone";
-import { TreeMark } from "./components/TreeMark";
 import {
   BOT_HANDLE,
   BOT_URL,
@@ -404,8 +403,12 @@ export default function App() {
 
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="container hero-grid">
-            <div className="hero-copy">
+          <div className="hero-inner">
+            <div className="hero-rings" aria-hidden="true">
+              <span className="hero-orbit" />
+              <span className="hero-orbit hero-orbit--inner" />
+            </div>
+            <div className="container hero-copy">
               <h1 id="hero-title">{t.hero.title}</h1>
               <p className="hero-lede">{t.hero.lede}</p>
               <div className="hero-actions">
@@ -416,14 +419,6 @@ export default function App() {
                 </a>
               </div>
               <p className="hero-note">{t.hero.note}</p>
-            </div>
-
-            <div className="hero-stage">
-              <div className="hero-stage-inner">
-                <span className="hero-orbit" aria-hidden="true" />
-                <span className="hero-orbit hero-orbit--inner" aria-hidden="true" />
-                <TreeMark label={t.hero.treeAlt} />
-              </div>
             </div>
           </div>
 

@@ -52,8 +52,9 @@ Chinese hero uses a larger line height.
 - Container: `1240px` max, centered, fluid gutters.
 - Header: static, no sticky behavior and no scroll progress. It scrolls away
   with the page. The language dropdown and the Telegram action sit on the right.
-- Hero: two columns; copy left, a custom tree mark inside two orbits right.
-  The primary and ghost buttons share the same 46px height.
+- Hero: one centered, full-width copy block. Two thin concentric orbits and a
+  marigold dot sit behind it as decoration, with no illustration in front. The
+  primary and ghost buttons share the same 46px height.
 - Sections: alternating paper, surface and moss bands.
 - Features: a 3×2 editorial grid separated by hairlines, not cards.
 - Garden: dark moss band with an interactive isometric garden scene. The scene
@@ -69,9 +70,9 @@ Chinese hero uses a larger line height.
 
 - **Button**: one pill style, dark ink on cream, 46px tall.
 - **Ghost button**: same 46px height, transparent fill, hairline border.
-- **Tree mark**: hand-built SVG with a clipped cream disc, layered hill,
-  branching trunk, rounded canopy of overlapping circles, small flowers, two
-  leaves and a marigold sun. It is decorative but labelled for screen readers.
+- **Hero rings**: two absolutely positioned concentric circles — a solid outer
+  ring with a small marigold dot at the top and a dashed inner ring. They sit
+  behind the centered hero copy and never carry content.
 - **Language dropdown**: a pill button with a chevron opens a styled listbox
   panel with the six locale names, a check on the active language and a soft
   shadow. Arrow keys, Home/End, Enter, Escape and outside clicks work; the
@@ -100,7 +101,7 @@ no scroll hijacking.
 ## Responsive
 
 - 1080px: desktop nav becomes a menu button.
-- 820px: single-column sections; the hero tree mark is centered below the copy.
+- 820px: single-column sections; the hero copy stays centered and full width.
 - 560px: full-width primary and ghost actions, full-bleed square garden card,
   smaller type scale, compact language dropdown, stacked footer.
 

@@ -16,9 +16,6 @@
   --line: rgba(24, 36, 28, 0.14);
   --line-strong: rgba(24, 36, 28, 0.28);
   --phone: #1b261e;
-  --trunk: #8a6a4a;
-  --trunk-line: #6d5137;
-  --leaf-light: #8fb06a;
   --font-display: "Fraunces", Georgia, "Times New Roman", "Songti SC",
     "STSong", "SimSun", "Noto Serif CJK SC", serif;
   --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI",
@@ -488,23 +485,36 @@ h3 {
 
 /* Hero */
 .hero {
-  padding: clamp(48px, 7vw, 92px) 0 0;
+  padding: 0;
 }
 
-.hero-grid {
+.hero-inner {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 72px);
+  place-items: center;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(36px, 5vw, 64px);
+  overflow: hidden;
+}
+
+.hero-rings {
+  position: absolute;
+  top: clamp(18px, 3vw, 28px);
+  left: 50%;
+  width: min(86vw, 500px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .hero-copy {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  text-align: center;
 }
 
 .hero h1 {
-  max-width: 11ch;
+  max-width: 100%;
+  margin-inline: auto;
   font-size: clamp(48px, 6.3vw, 94px);
   line-height: 0.92;
   text-wrap: balance;
@@ -513,12 +523,10 @@ h3 {
 .lang-fr .hero h1,
 .lang-de .hero h1,
 .lang-es .hero h1 {
-  max-width: 13ch;
   font-size: clamp(44px, 5.8vw, 86px);
 }
 
 .lang-zh .hero h1 {
-  max-width: 14ch;
   font-size: clamp(40px, 5.4vw, 80px);
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -527,8 +535,8 @@ h3 {
 }
 
 .hero-lede {
-  max-width: 38ch;
-  margin-top: 26px;
+  max-width: 64ch;
+  margin: 26px auto 0;
   color: var(--ink-soft);
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.5;
@@ -537,6 +545,7 @@ h3 {
 .hero-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
@@ -546,6 +555,7 @@ h3 {
   margin-top: 18px;
   color: var(--ink-soft);
   font-size: 12px;
+  text-align: center;
 }
 
 .text-link {
@@ -575,47 +585,11 @@ h3 {
   border-color: var(--marigold);
 }
 
-.hero-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 14px 0;
-}
-
-.hero-stage-inner {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 500px);
-  aspect-ratio: 1;
-}
-
-.hero-stage-inner::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 74%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(111, 154, 84, 0.2),
-    rgba(111, 154, 84, 0) 68%
-  );
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
 .hero-orbit {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  aspect-ratio: 1;
+  inset: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
@@ -632,7 +606,7 @@ h3 {
 }
 
 .hero-orbit--inner {
-  width: 86%;
+  inset: 7%;
   border-style: dashed;
   opacity: 0.75;
 }
@@ -641,12 +615,12 @@ h3 {
   display: none;
 }
 
-.tree-mark {
-  position: relative;
-  z-index: 1;
-  width: min(74%, 430px);
-  height: auto;
-  filter: drop-shadow(0 26px 44px rgba(24, 36, 28, 0.16));
+@media (min-width: 561px) {
+  .hero-inner {
+    min-height: 528px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
 }
 
 .phone {
@@ -1247,10 +1221,6 @@ section[id] {
     display: inline-grid;
   }
 
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  }
-
   .hero h1 {
     font-size: clamp(46px, 7vw, 78px);
   }
@@ -1265,11 +1235,6 @@ section[id] {
     min-height: 68px;
   }
 
-  .hero {
-    padding-top: 38px;
-  }
-
-  .hero-grid,
   .garden-grid,
   .ai-grid,
   .progress-grid,
@@ -1278,32 +1243,21 @@ section[id] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-stage {
-    padding-top: 28px;
-  }
-
-  .hero-stage-inner {
-    width: min(100%, 380px);
-  }
-
   .phone {
     width: min(72vw, 300px);
   }
 
   .hero h1 {
-    max-width: 9ch;
     font-size: clamp(46px, 10vw, 72px);
   }
 
   .lang-fr .hero h1,
   .lang-de .hero h1,
   .lang-es .hero h1 {
-    max-width: 12ch;
     font-size: clamp(40px, 9vw, 66px);
   }
 
   .lang-zh .hero h1 {
-    max-width: 13ch;
     font-size: clamp(36px, 8.4vw, 60px);
   }
 
@@ -1373,12 +1327,10 @@ section[id] {
   .lang-fr .hero h1,
   .lang-de .hero h1,
   .lang-es .hero h1 {
-    max-width: 11ch;
     font-size: clamp(36px, 10.6vw, 52px);
   }
 
   .lang-zh .hero h1 {
-    max-width: 12ch;
     font-size: clamp(32px, 9.6vw, 48px);
   }
 
@@ -1387,17 +1339,13 @@ section[id] {
   }
 
   .hero-actions {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
     gap: 16px;
   }
 
   .hero-actions .button {
     width: 100%;
-  }
-
-  .hero-stage-inner {
-    width: min(100%, 320px);
   }
 
   .phone {

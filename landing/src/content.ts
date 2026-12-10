@@ -37,7 +37,6 @@ export const copy = {
       primary: "Open @theAiDailyBot",
       secondary: "See how it works",
       note: "No installs and no separate account.",
-      treeAlt: "A tree in the Daily garden",
     },
     facts: [
       { value: "52", label: "shop items" },
@@ -178,7 +177,6 @@ export const copy = {
       primary: "Открыть @theAiDailyBot",
       secondary: "Как это устроено",
       note: "Без установки и отдельного аккаунта.",
-      treeAlt: "Дерево в саду Daily",
     },
     facts: [
       { value: "52", label: "предмета в магазине" },
@@ -319,7 +317,6 @@ export const copy = {
       primary: "打开 @theAiDailyBot",
       secondary: "了解它如何运作",
       note: "无需安装，也无需单独注册账号。",
-      treeAlt: "Daily 花园中的一棵树",
     },
     facts: [
       { value: "52", label: "件商店物品" },
@@ -460,7 +457,6 @@ export const copy = {
       primary: "Ouvrir @theAiDailyBot",
       secondary: "Comment ça marche",
       note: "Sans installation ni compte séparé.",
-      treeAlt: "Un arbre dans le jardin Daily",
     },
     facts: [
       { value: "52", label: "objets dans la boutique" },
@@ -601,7 +597,6 @@ export const copy = {
       primary: "Öffne @theAiDailyBot",
       secondary: "So funktioniert es",
       note: "Keine Installation und kein separates Konto.",
-      treeAlt: "Ein Baum im Daily-Garten",
     },
     facts: [
       { value: "52", label: "Artikel im Shop" },
@@ -742,7 +737,6 @@ export const copy = {
       primary: "Abrir @theAiDailyBot",
       secondary: "Cómo funciona",
       note: "Sin instalaciones y sin una cuenta aparte.",
-      treeAlt: "Un árbol en el jardín de Daily",
     },
     facts: [
       { value: "52", label: "objetos en la tienda" },
