@@ -1,0 +1,74 @@
+# Daily landing
+
+Public landing page for **Daily** — habits, goals and a quiet garden inside
+Telegram. Built with Vite, React and TypeScript. It is a standalone app: it does
+not import code from the Mini App and does not call the product API.
+
+The only action on the page is the Telegram bot link:
+`https://t.me/theAiDailyBot`.
+
+## Run locally
+
+```bash
+cd landing
+npm install
+npm run dev
+```
+
+Open `http://127.0.0.1:5174/`.
+
+## Build
+
+```bash
+npm run build
+```
+
+Static output goes to `dist/`.
+
+## Deploy
+
+Every push to `main` builds the landing and publishes it to GitHub Pages through
+`.github/workflows/pages.yml`.
+
+Live site: <https://ivanburenin.github.io/daily-ai/>
+
+## Structure
+
+```text
+landing/
+├── DESIGN.md             art direction, palette, type, grid
+├── index.html            static metadata and noscript fallback
+├── public/
+│   ├── app-icon.png      Daily mark
+│   ├── og.png            social preview
+│   └── screens/          real Mini App screenshots
+└── src/
+    ├── App.tsx           page sections
+    ├── components/
+    │   └── Phone.tsx     device frame for screenshots
+    ├── content.ts        Russian and English copy
+    └── styles.css        tokens, layout, components, responsive rules
+```
+
+## Design rules
+
+The page uses the product palette: warm paper, deep moss, marigold and a quiet
+cream. Display type is **Fraunces**; UI copy is **Inter Tight**; the Daily
+wordmark is **Geist Mono**. Screenshots keep the product's own colors.
+
+The layout is a capped 12-column measure with generous gutters. The hero pairs
+an editorial headline with two real app screens; the rest alternates paper,
+surface and a deep moss band. The garden is the signature image: it is shown as
+a wide canvas, not a generic feature card.
+
+Controls use one pill button style, 9–14px corners and a single focus ring.
+Motion is limited to small transforms and opacity changes and is disabled under
+`prefers-reduced-motion`.
+
+## Assets
+
+All paths are resolved through `import.meta.env.BASE_URL`, so the site works
+from the `/daily-ai/` GitHub Pages sub-path.
+
+Russian is the primary language; the visitor's explicit choice is stored in
+`localStorage`.
