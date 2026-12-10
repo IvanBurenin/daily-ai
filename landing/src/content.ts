@@ -314,7 +314,7 @@ export const copy = {
     },
     cta: "在 Telegram 中打开",
     hero: {
-      title: "属于你习惯的安静花园",
+      title: "给你的习惯，\n留一座安静花园",
       lede: "习惯、目标和一座与你一起成长的花园。全部都在 Telegram 里。",
       primary: "打开 @theAiDailyBot",
       secondary: "了解它如何运作",
@@ -878,7 +878,7 @@ export const meta: Record<Lang, { title: string; description: string }> = {
       "Daily — привычки, цели и тихий сад в Telegram. Маленькие шаги, ясные цели и сад, который растёт вместе с тобой.",
   },
   zh: {
-    title: "Daily — 属于你习惯的安静花园",
+    title: "Daily — 给你的习惯，留一座安静花园",
     description:
       "Daily — 在 Telegram 中养成习惯、实现目标，拥有一座安静的花园。小小的步伐，清晰的目标，一座与你一起成长的花园。",
   },
