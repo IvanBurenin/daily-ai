@@ -4,7 +4,7 @@ Public landing page for **Daily** — habits, goals and a quiet garden inside
 Telegram. Built with Vite, React and TypeScript. It is a standalone app: it does
 not import code from the Mini App and does not call the product API.
 
-The only action on the page is the Telegram bot link:
+The main action on the page is the Telegram bot link:
 `https://t.me/theAiDailyBot`.
 
 ## Run locally
@@ -45,7 +45,9 @@ landing/
 └── src/
     ├── App.tsx           page sections
     ├── components/
-    │   └── Phone.tsx     device frame for screenshots
+    │   ├── GardenSim.tsx interactive isometric garden
+    │   ├── Phone.tsx     device frame for screenshots
+    │   └── TreeMark.tsx  custom tree illustration for the hero
     ├── content.ts        Russian and English copy
     └── styles.css        tokens, layout, components, responsive rules
 ```
@@ -56,14 +58,25 @@ The page uses the product palette: warm paper, deep moss, marigold and a quiet
 cream. Display type is **Fraunces**; UI copy is **Inter Tight**; the Daily
 wordmark is **Geist Mono**. Screenshots keep the product's own colors.
 
-The layout is a capped 12-column measure with generous gutters. The hero pairs
-an editorial headline with two real app screens; the rest alternates paper,
-surface and a deep moss band. The garden is the signature image: it is shown as
-a wide canvas, not a generic feature card.
+The header is static and scrolls away with the page. The hero pairs an editorial
+headline with a custom SVG tree mark inside two quiet orbits; the primary action
+and the ghost "how it works" action are both 46px tall. The rest alternates
+paper, surface and a deep moss band.
+
+The garden is the signature section: a real interactive isometric scene, not a
+screenshot. Drag horizontally to rotate the camera, drag vertically (with a
+mouse) to change the angle, use the wheel or the −/+ buttons to zoom, and the
+reset button to return to the opening view. The scene also works with the
+keyboard when focused: arrow keys rotate, plus and minus zoom, zero resets.
+
+The mobile menu is a full-screen sheet with its own brand row, a visible
+**Close** button, the language switch and the primary action. It closes on
+Escape, on the close button and on any navigation link, locks body scroll and
+keeps keyboard focus inside while open.
 
 Controls use one pill button style, 9–14px corners and a single focus ring.
-Motion is limited to small transforms and opacity changes and is disabled under
-`prefers-reduced-motion`.
+Motion is limited to small transforms and opacity changes, plus the garden
+butterflies, and is disabled under `prefers-reduced-motion`.
 
 ## Assets
 

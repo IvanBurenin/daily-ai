@@ -4,7 +4,7 @@
 
 A quiet botanical diary, not a SaaS dashboard. The page should feel like paper,
 moss and morning light: editorial type, generous space, one strong product
-image, and a garden that behaves like a place rather than a feature card.
+illustration, and a garden that behaves like a place rather than a feature card.
 
 The visitor's job is simple: open the Telegram bot.
 
@@ -42,35 +42,52 @@ Body text is 16px on mobile and 15–16px in sections. Headings are fluid with
 ## Grid and layout
 
 - Container: `1240px` max, centered, fluid gutters.
-- Hero: two columns; copy left, a layered pair of phone screens right.
+- Header: static, no sticky behavior and no scroll progress. It scrolls away
+  with the page.
+- Hero: two columns; copy left, a custom tree mark inside two orbits right.
+  The primary and ghost buttons share the same 46px height.
 - Sections: alternating paper, surface and moss bands.
 - Features: a 3×2 editorial grid separated by hairlines, not cards.
-- Garden: dark moss band with a wide garden canvas.
+- Garden: dark moss band with an interactive isometric garden scene. The scene
+  is a 12×12 tile diorama with trees, flowers, a pond, a path, a bench, a
+  lantern, a birdbath and a cat.
 - AI: phone left, copy right; prompt examples are small chips.
 - Progress: copy left, phone right.
 - Steps: three columns with large mono numbers.
 - Final: centered moss band with the mark and one action.
+- Footer: brand and links only. There is no privacy note in the footer.
 
 ## Components
 
 - **Button**: one pill style, dark ink on cream, 46px tall.
-- **Text link**: underline, small arrow, no decorative status dots.
+- **Ghost button**: same 46px height, transparent fill, hairline border.
+- **Tree mark**: hand-built SVG with a clipped cream disc, hill, trunk, canopy,
+  blossoms and a marigold sun. It is decorative but labelled for screen readers.
+- **Garden simulation**: SVG isometric projection with a turntable camera.
+  Horizontal drag rotates; vertical drag changes the angle; wheel, −/+ buttons
+  and keyboard zoom; the reset button returns to the opening view. It has a
+  focus ring, visible hint and an `aria-describedby` keyboard description.
 - **Phone**: dark device frame, 42px outer radius, 33px screen radius.
-- **Garden canvas**: wide rounded image, slight rotation on desktop only.
 - **Prompt chip**: 999px radius, hairline border, no shadow.
+- **Mobile menu**: full-screen paper sheet with brand row, visible Close pill,
+  large serif links, language switch and primary action. Esc, Close and link
+  clicks all close it; body scroll is locked and focus is trapped while open.
 - **Focus**: 2px moss outline with 3px offset, always visible.
 
 ## Motion
 
-Only small opacity and transform changes, no layout animation. The page is
-static by default and respects `prefers-reduced-motion`. No carousels, no
-auto-playing video, no scroll hijacking.
+Only small opacity and transform changes, no layout animation. The garden is
+driven by direct manipulation; the butterflies have a small wing and float
+loop. The mobile menu has a short entrance and staggered links. Everything is
+disabled under `prefers-reduced-motion`. No carousels, no auto-playing video,
+no scroll hijacking.
 
 ## Responsive
 
 - 1080px: desktop nav becomes a menu button.
-- 820px: single-column sections; hero screens stack.
-- 560px: full-width primary action, smaller type scale, stacked footer.
+- 820px: single-column sections; the hero tree mark is centered below the copy.
+- 560px: full-width primary and ghost actions, full-bleed square garden card,
+  smaller type scale, stacked footer.
 
 The hero headline, one sentence and the primary action stay visible at
 1280×800 without scrolling.

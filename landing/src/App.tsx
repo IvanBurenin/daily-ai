@@ -15,7 +15,9 @@ import {
   Target,
   X,
 } from "lucide-react";
+import { GardenSim } from "./components/GardenSim";
 import { Phone } from "./components/Phone";
+import { TreeMark } from "./components/TreeMark";
 import {
   BOT_HANDLE,
   BOT_URL,
@@ -112,8 +114,9 @@ function Button({
 export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scroll, setScroll] = useState({ scrolled: false, progress: 0 });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const t: Copy = copy[lang];
 
   useEffect(() => {
@@ -136,43 +139,52 @@ export default function App() {
     );
   }, [lang]);
 
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScroll({
-        scrolled: window.scrollY > 12,
-        progress: max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0,
-      });
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function closeMenuAndFocus() {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
+    const node = menuRef.current;
+    const getFocusable = () =>
+      Array.from(
+        node?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        event.preventDefault();
+        closeMenuAndFocus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
@@ -189,17 +201,13 @@ export default function App() {
     [t],
   );
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <div id="top">
       <a className="skip-link" href="#main">
         {lang === "ru" ? "К содержанию" : "Skip to content"}
       </a>
 
-      <header className={`site-header${scroll.scrolled ? " is-scrolled" : ""}`}>
+      <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#top" aria-label="Daily">
             <img className="brand-mark" src={asset("app-icon.png")} alt="" width={34} height={34} />
@@ -232,22 +240,46 @@ export default function App() {
             </button>
           </div>
         </div>
-        <span
-          className="scroll-progress"
-          style={{ transform: `scaleX(${scroll.progress})` }}
-          aria-hidden="true"
-        />
       </header>
 
       {menuOpen && (
-        <div className="mobile-menu" id="mobile-menu">
+        <div
+          ref={menuRef}
+          className="mobile-menu"
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.menu}
+        >
+          <div className="mobile-menu-head">
+            <a className="brand" href="#top" onClick={closeMenu} aria-label="Daily">
+              <img
+                className="brand-mark"
+                src={asset("app-icon.png")}
+                alt=""
+                width={32}
+                height={32}
+              />
+              <span className="brand-name">Daily</span>
+            </a>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="menu-close"
+              onClick={closeMenuAndFocus}
+              aria-label={t.close}
+            >
+              <span>{t.close}</span>
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
           <nav aria-label={lang === "ru" ? "Мобильная навигация" : "Mobile navigation"}>
             {navLinks.map(([href, label], index) => (
               <a
                 key={href}
                 href={href}
                 onClick={closeMenu}
-                style={{ transitionDelay: `${index * 35}ms` }}
+                style={{ animationDelay: `${90 + index * 40}ms` }}
               >
                 {label}
                 <ArrowRight size={17} aria-hidden="true" />
@@ -255,6 +287,7 @@ export default function App() {
             ))}
           </nav>
           <div className="mobile-menu-footer">
+            <LangToggle lang={lang} label={t.langLabel} onChange={setLang} />
             <Button href={BOT_URL}>{t.cta}</Button>
             <a className="text-link" href={GITHUB_URL} onClick={closeMenu}>
               <GithubMark /> GitHub
@@ -271,7 +304,7 @@ export default function App() {
               <p className="hero-lede">{t.hero.lede}</p>
               <div className="hero-actions">
                 <Button href={BOT_URL}>{t.hero.primary}</Button>
-                <a className="text-link" href="#features">
+                <a className="button button--ghost" href="#features">
                   {t.hero.secondary}
                   <ArrowDown size={17} aria-hidden="true" />
                 </a>
@@ -279,14 +312,12 @@ export default function App() {
               <p className="hero-note">{t.hero.note}</p>
             </div>
 
-            <div className="hero-stage" aria-label={lang === "ru" ? "Экраны Daily" : "Daily screens"}>
-              <span className="hero-orbit" aria-hidden="true" />
-              <Phone src="screens/garden.png" alt="" hidden className="phone--back" />
-              <Phone
-                src="screens/today.png"
-                alt={lang === "ru" ? "Экран «Сегодня» в Daily" : "Daily Today screen"}
-                className="phone--front"
-              />
+            <div className="hero-stage">
+              <div className="hero-stage-inner">
+                <span className="hero-orbit" aria-hidden="true" />
+                <span className="hero-orbit hero-orbit--inner" aria-hidden="true" />
+                <TreeMark label={t.hero.treeAlt} />
+              </div>
             </div>
           </div>
 
@@ -344,16 +375,7 @@ export default function App() {
               </a>
             </div>
             <div className="garden-visual">
-              <img
-                className="garden-shot"
-                src={asset("screens/garden-canvas.png")}
-                alt={lang === "ru" ? "Сад Daily с деревом, цветами и скамьёй" : "Daily garden with a tree, flowers and a bench"}
-                loading="eager"
-                decoding="async"
-                width={812}
-                height={540}
-              />
-              <span className="garden-rule" aria-hidden="true" />
+              <GardenSim labels={t.garden.sim} />
             </div>
           </div>
         </section>
@@ -461,7 +483,6 @@ export default function App() {
             </a>
             <a href="#top">{t.footer.top}</a>
           </div>
-          <p className="footer-note">{t.footer.note}</p>
         </div>
       </footer>
     </div>

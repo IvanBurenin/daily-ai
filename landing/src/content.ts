@@ -25,6 +25,7 @@ export const copy = {
       primary: "Открыть @theAiDailyBot",
       secondary: "Как это устроено",
       note: "Без установки и отдельного аккаунта.",
+      treeAlt: "Дерево в саду Daily",
     },
     facts: [
       { value: "52", label: "предмета в магазине" },
@@ -76,6 +77,17 @@ export const copy = {
         "12 тем и 6 текстур",
         "Покупки — только после подтверждения",
       ],
+      sim: {
+        label: "Сад Daily — интерактивная сцена",
+        badge: "Сад · 12 × 12",
+        hint: "Потяни, чтобы повернуть · Колесо или кнопки — масштаб",
+        hintTouch: "Потяни, чтобы повернуть · Масштаб кнопками",
+        zoomIn: "Приблизить",
+        zoomOut: "Отдалить",
+        reset: "Сбросить вид",
+        controls: "Управление садом",
+        keyboard: "Стрелки поворачивают сад, плюс и минус меняют масштаб.",
+      },
       cta: "Открыть сад в Telegram",
     },
     ai: {
@@ -128,7 +140,6 @@ export const copy = {
       telegram: "Telegram",
       github: "GitHub",
       top: "Наверх",
-      note: "Данные видны только тебе.",
     },
   },
   en: {
@@ -149,6 +160,7 @@ export const copy = {
       primary: "Open @theAiDailyBot",
       secondary: "See how it works",
       note: "No installs and no separate account.",
+      treeAlt: "A tree in the Daily garden",
     },
     facts: [
       { value: "52", label: "shop items" },
@@ -200,6 +212,17 @@ export const copy = {
         "12 themes and 6 textures",
         "Purchases only after confirmation",
       ],
+      sim: {
+        label: "Daily garden — interactive scene",
+        badge: "Garden · 12 × 12",
+        hint: "Drag to rotate · Wheel or buttons to zoom",
+        hintTouch: "Drag to rotate · Zoom with buttons",
+        zoomIn: "Zoom in",
+        zoomOut: "Zoom out",
+        reset: "Reset view",
+        controls: "Garden controls",
+        keyboard: "Arrow keys rotate the garden, plus and minus change the zoom.",
+      },
       cta: "Open the garden in Telegram",
     },
     ai: {
@@ -252,7 +275,6 @@ export const copy = {
       telegram: "Telegram",
       github: "GitHub",
       top: "Back to top",
-      note: "Your data is visible only to you.",
     },
   },
 } as const;
