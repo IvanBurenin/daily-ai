@@ -72,26 +72,129 @@ function LangSelect({
   lang,
   label,
   onChange,
+  placement = "down",
 }: {
   lang: Lang;
   label: string;
   onChange: (lang: Lang) => void;
+  placement?: "down" | "up";
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const current = LANGUAGES.find((item) => item.value === lang) ?? LANGUAGES[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const index = LANGUAGES.findIndex((item) => item.value === lang);
+    const target = optionRefs.current[index] ?? optionRefs.current[0];
+    target?.focus();
+  }, [open, lang]);
+
+  function select(value: Lang) {
+    onChange(value);
+    setOpen(false);
+    buttonRef.current?.focus();
+  }
+
+  function onMenuKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    const index = optionRefs.current.findIndex(
+      (option) => option === document.activeElement,
+    );
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const offset = event.key === "ArrowDown" ? 1 : -1;
+      const next = (index + offset + LANGUAGES.length) % LANGUAGES.length;
+      optionRefs.current[next]?.focus();
+      return;
+    }
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : LANGUAGES.length - 1;
+      optionRefs.current[next]?.focus();
+      return;
+    }
+    if (event.key === "Tab") {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  }
+
   return (
-    <label className="lang-select">
-      <span className="sr-only">{label}</span>
-      <select
-        value={lang}
-        onChange={(event) => onChange(event.target.value as Lang)}
+    <div
+      ref={rootRef}
+      className={`lang-select${open ? " is-open" : ""}${
+        placement === "up" ? " lang-select--up" : ""
+      }`}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className="lang-select-button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${label}: ${current.label}`}
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
       >
-        {LANGUAGES.map((item) => (
-          <option key={item.value} value={item.value}>
-            {item.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={14} aria-hidden="true" />
-    </label>
+        <span>{current.label}</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open ? (
+        <div
+          className="lang-menu"
+          role="listbox"
+          aria-label={label}
+          onKeyDown={onMenuKeyDown}
+        >
+          {LANGUAGES.map((item, index) => (
+            <button
+              key={item.value}
+              ref={(node) => {
+                optionRefs.current[index] = node;
+              }}
+              type="button"
+              role="option"
+              tabIndex={-1}
+              aria-selected={item.value === lang}
+              className={`lang-option${item.value === lang ? " is-selected" : ""}`}
+              onClick={() => select(item.value)}
+            >
+              <span>{item.label}</span>
+              {item.value === lang ? <Check size={14} aria-hidden="true" /> : null}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -285,7 +388,12 @@ export default function App() {
             ))}
           </nav>
           <div className="mobile-menu-footer">
-            <LangSelect lang={lang} label={t.langLabel} onChange={setLang} />
+            <LangSelect
+              lang={lang}
+              label={t.langLabel}
+              onChange={setLang}
+              placement="up"
+            />
             <Button href={BOT_URL}>{t.cta}</Button>
             <a className="text-link" href={GITHUB_URL} onClick={closeMenu}>
               <GithubMark /> GitHub

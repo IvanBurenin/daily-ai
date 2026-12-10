@@ -38,7 +38,9 @@ checks, small accents. Most of the page is paper and ink.
 - **Geist Mono** — the Daily wordmark, small numeric labels and the step numbers.
   It is a brand material, not a default label face.
 - **Chinese fallbacks** — system CJK serif for display and CJK sans for body
-  copy, so Chinese is readable without downloading a second font family.
+  copy, so Chinese is readable without downloading a second font family. They
+  sit after the Latin/Cyrillic fonts so Russian keeps Georgia/Times metrics
+  instead of falling into a wide CJK face.
 
 Body text is 16px on mobile and 15–16px in sections. Headings are fluid with
 `clamp()` and never exceed a readable measure. French, German and Spanish hero
@@ -50,8 +52,8 @@ Chinese hero uses a larger line height.
 - Container: `1240px` max, centered, fluid gutters.
 - Header: static, no sticky behavior and no scroll progress. It scrolls away
   with the page. The language dropdown and the Telegram action sit on the right.
-- Hero: two columns; copy left, a simple custom tree mark inside two orbits
-  right. The primary and ghost buttons share the same 46px height.
+- Hero: two columns; copy left, a custom tree mark inside two orbits right.
+  The primary and ghost buttons share the same 46px height.
 - Sections: alternating paper, surface and moss bands.
 - Features: a 3×2 editorial grid separated by hairlines, not cards.
 - Garden: dark moss band with an interactive isometric garden scene. The scene
@@ -67,12 +69,14 @@ Chinese hero uses a larger line height.
 
 - **Button**: one pill style, dark ink on cream, 46px tall.
 - **Ghost button**: same 46px height, transparent fill, hairline border.
-- **Tree mark**: hand-built SVG from basic shapes — a clipped cream disc, a
-  hill ellipse, a rounded trunk, three canopy circles, two leaves and a
-  marigold sun. It is decorative but labelled for screen readers.
-- **Language dropdown**: a native select inside a pill with a chevron, with the
-  six locale names. It appears in the header and in the mobile menu, defaults to
-  English, persists the choice and updates the page metadata.
+- **Tree mark**: hand-built SVG with a clipped cream disc, layered hill,
+  branching trunk, rounded canopy of overlapping circles, small flowers, two
+  leaves and a marigold sun. It is decorative but labelled for screen readers.
+- **Language dropdown**: a pill button with a chevron opens a styled listbox
+  panel with the six locale names, a check on the active language and a soft
+  shadow. Arrow keys, Home/End, Enter, Escape and outside clicks work; the
+  mobile menu opens the panel upward. It defaults to English, persists the
+  choice and updates the page metadata.
 - **Garden simulation**: SVG isometric projection with a turntable camera.
   Horizontal drag rotates; vertical drag changes the angle; wheel, −/+ buttons
   and keyboard zoom; the reset button returns to the opening view. It has a
@@ -82,6 +86,7 @@ Chinese hero uses a larger line height.
 - **Mobile menu**: full-screen paper sheet with brand row, visible Close pill,
   large serif links, language dropdown and primary action. Esc, Close and link
   clicks all close it; body scroll is locked and focus is trapped while open.
+  The dropdown's Escape closes only the list panel first.
 - **Focus**: 2px moss outline with 3px offset, always visible.
 
 ## Motion
