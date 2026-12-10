@@ -62,7 +62,7 @@ words, while purchases and deletions always wait for your confirmation.
 - Searches the shop, buys and sells items, moves and removes garden objects.
 - Works in the bot and in the Mini App with one shared chat history.
 - Purchases, deletions and other sensitive actions use a confirmation card.
-- Every action can be undone.
+- Habit, goal, task, note and garden changes can be undone.
 
 ### Progress
 - Adherence for 7, 30 or 90 days.
@@ -98,8 +98,8 @@ Yes. The bot covers the core flow: today, habits, goals, tasks, notes,
 progress, garden and the AI assistant.
 
 **Is this open source?**
-No. Daily is a commercial product and the product source code is closed. This
-repository contains the public landing page.
+No. The product source code is private; this repository contains the public
+landing page.
 
 ## Landing page
 
