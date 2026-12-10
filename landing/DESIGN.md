@@ -6,7 +6,9 @@ A quiet botanical diary, not a SaaS dashboard. The page should feel like paper,
 moss and morning light: editorial type, generous space, one strong product
 illustration, and a garden that behaves like a place rather than a feature card.
 
-The visitor's job is simple: open the Telegram bot.
+The visitor's job is simple: open the Telegram bot. The page is localised into
+the six languages available in the Mini App: English (default), Russian,
+Chinese, French, German and Spanish.
 
 ## Palette
 
@@ -35,17 +37,21 @@ checks, small accents. Most of the page is paper and ink.
 - **Inter Tight** — body, navigation, controls, captions.
 - **Geist Mono** — the Daily wordmark, small numeric labels and the step numbers.
   It is a brand material, not a default label face.
+- **Chinese fallbacks** — system CJK serif for display and CJK sans for body
+  copy, so Chinese is readable without downloading a second font family.
 
 Body text is 16px on mobile and 15–16px in sections. Headings are fluid with
-`clamp()` and never exceed a readable measure.
+`clamp()` and never exceed a readable measure. French, German and Spanish hero
+headlines use a slightly smaller scale and a wider measure than English; the
+Chinese hero uses a larger line height.
 
 ## Grid and layout
 
 - Container: `1240px` max, centered, fluid gutters.
 - Header: static, no sticky behavior and no scroll progress. It scrolls away
-  with the page.
-- Hero: two columns; copy left, a custom tree mark inside two orbits right.
-  The primary and ghost buttons share the same 46px height.
+  with the page. The language dropdown and the Telegram action sit on the right.
+- Hero: two columns; copy left, a simple custom tree mark inside two orbits
+  right. The primary and ghost buttons share the same 46px height.
 - Sections: alternating paper, surface and moss bands.
 - Features: a 3×2 editorial grid separated by hairlines, not cards.
 - Garden: dark moss band with an interactive isometric garden scene. The scene
@@ -61,8 +67,12 @@ Body text is 16px on mobile and 15–16px in sections. Headings are fluid with
 
 - **Button**: one pill style, dark ink on cream, 46px tall.
 - **Ghost button**: same 46px height, transparent fill, hairline border.
-- **Tree mark**: hand-built SVG with a clipped cream disc, hill, trunk, canopy,
-  blossoms and a marigold sun. It is decorative but labelled for screen readers.
+- **Tree mark**: hand-built SVG from basic shapes — a clipped cream disc, a
+  hill ellipse, a rounded trunk, three canopy circles, two leaves and a
+  marigold sun. It is decorative but labelled for screen readers.
+- **Language dropdown**: a native select inside a pill with a chevron, with the
+  six locale names. It appears in the header and in the mobile menu, defaults to
+  English, persists the choice and updates the page metadata.
 - **Garden simulation**: SVG isometric projection with a turntable camera.
   Horizontal drag rotates; vertical drag changes the angle; wheel, −/+ buttons
   and keyboard zoom; the reset button returns to the opening view. It has a
@@ -70,7 +80,7 @@ Body text is 16px on mobile and 15–16px in sections. Headings are fluid with
 - **Phone**: dark device frame, 42px outer radius, 33px screen radius.
 - **Prompt chip**: 999px radius, hairline border, no shadow.
 - **Mobile menu**: full-screen paper sheet with brand row, visible Close pill,
-  large serif links, language switch and primary action. Esc, Close and link
+  large serif links, language dropdown and primary action. Esc, Close and link
   clicks all close it; body scroll is locked and focus is trapped while open.
 - **Focus**: 2px moss outline with 3px offset, always visible.
 
@@ -87,7 +97,7 @@ no scroll hijacking.
 - 1080px: desktop nav becomes a menu button.
 - 820px: single-column sections; the hero tree mark is centered below the copy.
 - 560px: full-width primary and ghost actions, full-bleed square garden card,
-  smaller type scale, stacked footer.
+  smaller type scale, compact language dropdown, stacked footer.
 
 The hero headline, one sentence and the primary action stay visible at
 1280×800 without scrolling.

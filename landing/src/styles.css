@@ -19,8 +19,10 @@
   --trunk: #8a6a4a;
   --trunk-line: #6d5137;
   --leaf-light: #8fb06a;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Songti SC", "STSong", "SimSun",
+    "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Tight", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-brand: "Geist Mono", "SFMono-Regular", ui-monospace, monospace;
   --container: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -194,32 +196,48 @@ h3 {
   margin-left: auto;
 }
 
-.lang-toggle {
+.lang-select {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  height: 40px;
+  padding: 0 30px 0 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-}
-
-.lang-toggle button {
-  min-width: 34px;
-  min-height: 30px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
   color: var(--ink-soft);
-  font-family: var(--font-brand);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease;
 }
 
-.lang-toggle button.active {
-  background: var(--ink);
-  color: var(--paper);
+.lang-select:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.lang-select select {
+  appearance: none;
+  max-width: 110px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select svg {
+  position: absolute;
+  right: 10px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.lang-select:focus-within {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
 }
 
 .button {
@@ -406,6 +424,20 @@ h3 {
   font-size: clamp(48px, 6.3vw, 94px);
   line-height: 0.92;
   text-wrap: balance;
+}
+
+.lang-fr .hero h1,
+.lang-de .hero h1,
+.lang-es .hero h1 {
+  max-width: 13ch;
+  font-size: clamp(44px, 5.8vw, 86px);
+}
+
+.lang-zh .hero h1 {
+  max-width: 14ch;
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 .hero-lede {
@@ -1177,6 +1209,18 @@ section[id] {
     font-size: clamp(46px, 10vw, 72px);
   }
 
+  .lang-fr .hero h1,
+  .lang-de .hero h1,
+  .lang-es .hero h1 {
+    max-width: 12ch;
+    font-size: clamp(40px, 9vw, 66px);
+  }
+
+  .lang-zh .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(36px, 8.4vw, 60px);
+  }
+
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1230,13 +1274,30 @@ section[id] {
     display: none;
   }
 
-  .lang-toggle button {
-    min-width: 30px;
-    min-height: 28px;
+  .lang-select {
+    height: 38px;
+    padding: 0 26px 0 10px;
+    font-size: 11px;
+  }
+
+  .lang-select select {
+    max-width: 96px;
   }
 
   .hero h1 {
     font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .lang-fr .hero h1,
+  .lang-de .hero h1,
+  .lang-es .hero h1 {
+    max-width: 11ch;
+    font-size: clamp(36px, 10.6vw, 52px);
+  }
+
+  .lang-zh .hero h1 {
+    max-width: 12ch;
+    font-size: clamp(32px, 9.6vw, 48px);
   }
 
   .hero-lede {

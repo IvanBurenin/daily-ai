@@ -48,7 +48,7 @@ landing/
     │   ├── GardenSim.tsx interactive isometric garden
     │   ├── Phone.tsx     device frame for screenshots
     │   └── TreeMark.tsx  custom tree illustration for the hero
-    ├── content.ts        Russian and English copy
+    ├── content.ts        six locales, language list and page metadata
     └── styles.css        tokens, layout, components, responsive rules
 ```
 
@@ -59,9 +59,11 @@ cream. Display type is **Fraunces**; UI copy is **Inter Tight**; the Daily
 wordmark is **Geist Mono**. Screenshots keep the product's own colors.
 
 The header is static and scrolls away with the page. The hero pairs an editorial
-headline with a custom SVG tree mark inside two quiet orbits; the primary action
-and the ghost "how it works" action are both 46px tall. The rest alternates
-paper, surface and a deep moss band.
+headline with a simple custom SVG tree mark built from basic shapes — a cream
+disc, a hill, a rounded trunk, three canopy circles, two leaves and a marigold
+sun — inside two quiet orbits. The primary action and the ghost "how it works"
+action are both 46px tall. The rest alternates paper, surface and a deep moss
+band.
 
 The garden is the signature section: a real interactive isometric scene, not a
 screenshot. Drag horizontally to rotate the camera, drag vertically (with a
@@ -70,9 +72,17 @@ reset button to return to the opening view. The scene also works with the
 keyboard when focused: arrow keys rotate, plus and minus zoom, zero resets.
 
 The mobile menu is a full-screen sheet with its own brand row, a visible
-**Close** button, the language switch and the primary action. It closes on
+**Close** button, the language dropdown and the primary action. It closes on
 Escape, on the close button and on any navigation link, locks body scroll and
 keeps keyboard focus inside while open.
+
+## Languages
+
+The landing ships six locales, matching the Mini App: **English (default)**,
+Russian, Chinese, French, German and Spanish. The header and the mobile menu use
+a native select styled as a compact pill; the choice is stored in
+`localStorage`, updates `<html lang>`, the document title and the meta
+description. Chinese headings and body copy fall back to system CJK fonts.
 
 Controls use one pill button style, 9–14px corners and a single focus ring.
 Motion is limited to small transforms and opacity changes, plus the garden
@@ -83,5 +93,5 @@ butterflies, and is disabled under `prefers-reduced-motion`.
 All paths are resolved through `import.meta.env.BASE_URL`, so the site works
 from the `/daily-ai/` GitHub Pages sub-path.
 
-Russian is the primary language; the visitor's explicit choice is stored in
+English is the default language; the visitor's explicit choice is stored in
 `localStorage`.

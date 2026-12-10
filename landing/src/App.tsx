@@ -6,6 +6,7 @@ import {
   BarChart3,
   Check,
   CheckSquare,
+  ChevronDown,
   Menu,
   MessageCircle,
   NotebookPen,
@@ -22,7 +23,9 @@ import {
   BOT_HANDLE,
   BOT_URL,
   GITHUB_URL,
+  LANGUAGES,
   copy,
+  meta,
   type Copy,
   type Lang,
 } from "./content";
@@ -56,14 +59,16 @@ function GithubMark({ size = 17 }: { size?: number }) {
 function initialLang(): Lang {
   try {
     const saved = localStorage.getItem("daily.lang");
-    if (saved === "ru" || saved === "en") return saved;
+    if (LANGUAGES.some((item) => item.value === saved)) {
+      return saved as Lang;
+    }
   } catch {
     /* storage can be unavailable */
   }
-  return "ru";
+  return "en";
 }
 
-function LangToggle({
+function LangSelect({
   lang,
   label,
   onChange,
@@ -73,19 +78,20 @@ function LangToggle({
   onChange: (lang: Lang) => void;
 }) {
   return (
-    <div className="lang-toggle" role="group" aria-label={label}>
-      {(["ru", "en"] as const).map((value) => (
-        <button
-          key={value}
-          type="button"
-          className={lang === value ? "active" : ""}
-          aria-pressed={lang === value}
-          onClick={() => onChange(value)}
-        >
-          {value.toUpperCase()}
-        </button>
-      ))}
-    </div>
+    <label className="lang-select">
+      <span className="sr-only">{label}</span>
+      <select
+        value={lang}
+        onChange={(event) => onChange(event.target.value as Lang)}
+      >
+        {LANGUAGES.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={14} aria-hidden="true" />
+    </label>
   );
 }
 
@@ -126,17 +132,9 @@ export default function App() {
       /* ignore */
     }
     document.documentElement.lang = lang;
-    document.title =
-      lang === "ru"
-        ? "Daily — тихий сад твоих привычек"
-        : "Daily — a quiet garden for your habits";
+    document.title = meta[lang].title;
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute(
-      "content",
-      lang === "ru"
-        ? "Daily — привычки, цели и тихий сад в Telegram. Маленькие шаги, ясные цели и сад, который растёт вместе с тобой."
-        : "Daily — habits, goals and a quiet garden in Telegram. Small steps, clear goals and a garden that grows with you.",
-    );
+    description?.setAttribute("content", meta[lang].description);
   }, [lang]);
 
   function closeMenu() {
@@ -202,9 +200,9 @@ export default function App() {
   );
 
   return (
-    <div id="top">
+    <div id="top" className={`lang-${lang}`}>
       <a className="skip-link" href="#main">
-        {lang === "ru" ? "К содержанию" : "Skip to content"}
+        {t.skip}
       </a>
 
       <header className="site-header">
@@ -214,7 +212,7 @@ export default function App() {
             <span className="brand-name">Daily</span>
           </a>
 
-          <nav className="desktop-nav" aria-label={lang === "ru" ? "Основная навигация" : "Main navigation"}>
+          <nav className="desktop-nav" aria-label={t.mainNav}>
             {navLinks.map(([href, label]) => (
               <a key={href} href={href}>
                 {label}
@@ -223,7 +221,7 @@ export default function App() {
           </nav>
 
           <div className="header-actions">
-            <LangToggle lang={lang} label={t.langLabel} onChange={setLang} />
+            <LangSelect lang={lang} label={t.langLabel} onChange={setLang} />
             <Button href={BOT_URL} small>
               {t.cta}
             </Button>
@@ -273,7 +271,7 @@ export default function App() {
               <X size={18} aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label={lang === "ru" ? "Мобильная навигация" : "Mobile navigation"}>
+          <nav aria-label={t.mobileNav}>
             {navLinks.map(([href, label], index) => (
               <a
                 key={href}
@@ -287,7 +285,7 @@ export default function App() {
             ))}
           </nav>
           <div className="mobile-menu-footer">
-            <LangToggle lang={lang} label={t.langLabel} onChange={setLang} />
+            <LangSelect lang={lang} label={t.langLabel} onChange={setLang} />
             <Button href={BOT_URL}>{t.cta}</Button>
             <a className="text-link" href={GITHUB_URL} onClick={closeMenu}>
               <GithubMark /> GitHub
@@ -383,10 +381,7 @@ export default function App() {
         <section id="ai" className="section section--paper" aria-labelledby="ai-title">
           <div className="container ai-grid">
             <div className="ai-visual">
-              <Phone
-                src="screens/ai.png"
-                alt={lang === "ru" ? "ИИ-ассистент Daily" : "Daily AI assistant"}
-              />
+              <Phone src="screens/ai.png" alt={t.aiAlt} />
             </div>
             <div className="ai-copy">
               <h2 id="ai-title">{t.ai.title}</h2>
@@ -399,7 +394,7 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <ul className="prompt-list" aria-label={lang === "ru" ? "Примеры запросов" : "Example prompts"}>
+              <ul className="prompt-list" aria-label={t.ai.examplesLabel}>
                 {t.ai.examples.map((example) => (
                   <li key={example}>
                     <MessageCircle size={16} aria-hidden="true" />
@@ -430,10 +425,7 @@ export default function App() {
               </a>
             </div>
             <div className="progress-visual">
-              <Phone
-                src="screens/progress.png"
-                alt={lang === "ru" ? "Экран прогресса Daily" : "Daily progress screen"}
-              />
+              <Phone src="screens/progress.png" alt={t.progressAlt} />
             </div>
           </div>
         </section>
