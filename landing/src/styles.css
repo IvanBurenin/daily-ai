@@ -217,6 +217,7 @@ h3 {
 }
 
 .lang-select select {
+  -webkit-appearance: none;
   appearance: none;
   max-width: 110px;
   padding: 0;
