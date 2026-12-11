@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Geist+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap");
 
 :root {
   --paper: #f3eee1;
@@ -16,7 +16,7 @@
   --line: rgba(24, 36, 28, 0.14);
   --line-strong: rgba(24, 36, 28, 0.28);
   --phone: #1b261e;
-  --font-display: "Fraunces", Georgia, "Times New Roman", "Songti SC",
+  --font-display: "Cormorant Infant", Georgia, "Times New Roman", "Songti SC",
     "STSong", "SimSun", "Noto Serif CJK SC", serif;
   --font-body: "Inter Tight", system-ui, -apple-system, "Segoe UI",
     "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;

@@ -39,6 +39,8 @@ words, while purchases and deletions always wait for your confirmation.
 
 ### Goals
 - Manual check goals and numeric goals with a counter.
+- Goals can be scheduled for selected weekdays; the daily plan shows only
+  today's goals.
 - Goals linked to a habit: progress by completed days or by the current streak.
 - Deadlines, difficulty and a fixed reward for completion.
 - Active, completed and archived goals.
